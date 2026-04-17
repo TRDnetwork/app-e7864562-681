@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head><script>window.__SUPABASE_URL__="https://wmxnwapnfurwoalvkkwh.supabase.co";window.__SUPABASE_ANON_KEY__="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndteG53YXBuZnVyd29hbHZra3doIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU5MDgwODEsImV4cCI6MjA5MTQ4NDA4MX0.BNgF4LD35_Ooxtkv5Pok8ldrBeHPOCDauv-ZYG1v7_Q";</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo Global</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Critical above-the-fold CSS */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Satoshi', system-ui, -apple-system, sans-serif;
+      background-color: #f8f5f2;
+      color: #1a1a1a;
+      line-height: 1.6;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    @font-face {
+      font-family: 'Public Sans';
+      src: url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&display=swap') format('truetype');
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Satoshi';
+      src: url('https://fonts.googleapis.com/css2?family=Satoshi:wght@400;500;700&display=swap') format('truetype');
+      font-display: swap;
+    }
+    #loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-color: #f8f5f2;
+      z-index: 1000;
+    }
+    .loader {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #3a6ea5;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    <div class="loader" aria-label="Loading application"></div>
+  </div>
+  <div id="app" class="hidden">
+    <header class="header">
+      <h1 id="app-title">Todo Global</h1>
+      <div class="controls">
+        <label for="language-select" class="sr-only">Select Language</label>
+        <select id="language-select" name="language" aria-label="Select language">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+        </select>
+        <button id="theme-toggle" aria-label="Toggle high contrast mode">A+</button>
+        <button id="sign-out" aria-label="Sign out">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section id="auth-section" class="auth-section" aria-labelledby="auth-heading">
+        <h2 id="auth-heading">Sign In</h2>
+        <form id="auth-form">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required aria-required="true">
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required aria-required="true">
+          </div>
+          <div class="button-group">
+            <button type="button" id="sign-up" aria-label="Sign up with email and password">Sign Up</button>
+            <button type="submit" id="sign-in" aria-label="Sign in with email and password">Sign In</button>
+          </div>
+          <div id="auth-error" class="error" role="alert" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section id="todo-section" class="todo-section hidden" aria-labelledby="tasks-heading" tabindex="0">
+        <h2 id="tasks-heading">Your Tasks</h2>
+        <form id="task-form">
+          <div class="form-group">
+            <label for="task-input" id="task-label">Add a new task</label>
+            <input type="text" id="task-input" name="task" placeholder="e.g. Buy groceries" required aria-required="true">
+          </div>
+          <button type="submit" id="add-task" aria-label="Add task">Add</button>
+        </form>
+
+        <ul id="task-list" class="task-list" role="list" aria-label="List of tasks"></ul>
+        <div id="empty-state" class="empty-state" role="status" aria-live="polite"></div>
+      </section>
+
+      <section id="analytics-section" class="analytics-section" aria-labelledby="analytics-heading">
+        <button id="toggle-analytics" aria-expanded="false" aria-controls="analytics-content">
+          <h2 id="analytics-heading">Analytics</h2>
+          <span class="icon">▼</span>
+        </button>
+        <div id="analytics-content" class="analytics-content hidden">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <h3 id="total-tasks-label">Total Tasks</h3>
+              <p id="total-tasks">0</p>
+            </div>
+            <div class="stat-card">
+              <h3 id="completed-tasks-label">Completed</h3>
+              <p id="completed-tasks">0</p>
+            </div>
+            <div class="stat-card">
+              <h3 id="completion-rate-label">Completion Rate</h3>
+              <p id="completion-rate">0%</p>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="trend-chart" aria-label="Weekly task completion trend" role="img"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
